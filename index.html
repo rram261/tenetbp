@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Portal — Tenet Offshore Services</title>
+<style>
+  :root{
+    --navy:#1F4E78; --navy-2:#163a5c; --ink:#1a2433; --ink-2:#5b6b7f; --ink-3:#98a5b3;
+    --bg:#f4f7fb; --surface:#ffffff; --surface-2:#eef2f8; --border:#e2e8f1;
+    --emerald:#1f8a5f; --amber:#b8790a; --slate:#5b6b7f; --violet:#6d4fc2;
+    --shadow:0 1px 3px rgba(20,35,60,.06), 0 1px 2px rgba(20,35,60,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 80px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:14px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand img.logo{height:38px;width:auto;display:block}
+  .brand .divider{width:1px;height:32px;background:var(--border)}
+  .brandtext .t1{font-weight:700;font-size:15px;letter-spacing:.2px}
+  .brandtext .t2{font-size:12px;color:var(--ink-3)}
+  .userchip{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2)}
+  .userchip button{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 11px;font-size:12.5px;color:var(--ink-2);cursor:pointer}
+  .userchip button:hover{background:var(--surface-2)}
+
+  .hero{margin-bottom:22px}
+  .hero h1{font-size:22px;margin:0 0 4px;letter-spacing:-.2px}
+  .hero p{margin:0;color:var(--ink-2);font-size:14px}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+  @media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:15px 16px;border-top:3px solid var(--tone,var(--navy))}
+  .stat .lbl{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+  .stat .n{font-size:26px;font-weight:700;margin-top:4px}
+
+  .toolbar{display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+  .tab{border:1px solid var(--border);background:var(--surface);padding:7px 14px;border-radius:20px;font-size:13px;color:var(--ink-2);cursor:pointer}
+  .tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .search{flex:1;min-width:180px;border:1px solid var(--border);border-radius:20px;padding:8px 14px;font-size:13px;background:var(--surface)}
+  .search:focus{outline:2px solid var(--navy);outline-offset:1px}
+
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px;display:flex;gap:16px}
+  @media (max-width:640px){.card{flex-direction:column}}
+  .thumb{width:88px;height:88px;flex:none;border-radius:10px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--ink-3)}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .cbody{flex:1;min-width:0}
+  .ctitle{font-size:14.5px;font-weight:600;line-height:1.35;margin-bottom:4px}
+  .cmeta{font-size:12.5px;color:var(--ink-2);margin-bottom:2px}
+  .vtag{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--surface-2);color:var(--ink-2);margin-top:6px;text-transform:capitalize}
+
+  .stage{display:flex;align-items:center;gap:6px;margin-top:12px}
+  .stagestep{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-3)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--border)}
+  .stagestep.done .dot{background:var(--emerald)}
+  .stagestep.current .dot{background:var(--navy);box-shadow:0 0 0 3px color-mix(in srgb, var(--navy) 20%, transparent)}
+  .stagestep.done, .stagestep.current{color:var(--ink)}
+  .stageline{flex:1;height:2px;background:var(--border);min-width:16px}
+  .stageline.done{background:var(--emerald)}
+
+  .link{font-size:12.5px;color:var(--navy);text-decoration:none}
+  .link:hover{text-decoration:underline}
+
+  .login{max-width:380px;margin:90px auto;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:32px;box-shadow:var(--shadow)}
+  .login h1{font-size:18px;margin:14px 0 2px}
+  .login p{color:var(--ink-2);font-size:13px;margin:0 0 22px}
+  .login input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:9px;font-size:14px;margin-bottom:10px}
+  .login button{width:100%;padding:11px;border:none;border-radius:9px;background:var(--navy);color:#fff;font-weight:600;font-size:14px;cursor:pointer;margin-top:4px}
+  .login button:hover{background:var(--navy-2)}
+  .err{color:#b3261e;font-size:12.5px;margin-top:8px;min-height:16px}
+
+  .empty{text-align:center;padding:70px 20px;color:var(--ink-2)}
+  .empty h2{color:var(--ink);font-size:17px;margin-bottom:6px}
+  .status{font-size:12.5px;color:var(--ink-3)}
+</style>
+</head>
+<body>
+<div id="loginWrap" class="wrap" style="display:none">
+  <div class="login">
+    <img class="logo" src="Tenet-Logo.webp" alt="Tenet Offshore Services" style="height:34px;width:auto;margin-bottom:14px">
+    <h1>Client Portal</h1>
+    <p>Sign in to view your brand-protection status.</p>
+    <input id="li-email" placeholder="Email" type="email">
+    <input id="li-pass" placeholder="Password" type="password">
+    <button onclick="doLogin()">Sign in</button>
+    <div class="err" id="li-err"></div>
+  </div>
+</div>
+
+<div id="app" class="wrap" style="display:none">
+  <div class="topbar">
+    <div class="brand">
+      <img class="logo" src="Tenet-Logo.webp" alt="Tenet Offshore Services">
+      <div class="divider"></div>
+      <div class="brandtext">
+        <div class="t1" id="orgName">—</div>
+        <div class="t2">Brand-protection status</div>
+      </div>
+    </div>
+    <div class="userchip">
+      <span id="whoami"></span>
+      <button onclick="logout()">Sign out</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>Confirmed findings</h1>
+    <p>Unauthorized listings we've identified and are acting on for you.</p>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="toolbar">
+    <button class="tab on" data-e="" onclick="setStage('',this)">All</button>
+    <button class="tab" data-e="open" onclick="setStage('open',this)">Open</button>
+    <button class="tab" data-e="reported" onclick="setStage('reported',this)">Reported</button>
+    <button class="tab" data-e="resolved" onclick="setStage('resolved',this)">Resolved</button>
+    <select id="mktF" onchange="loadAll()" style="border:1px solid var(--border);border-radius:20px;padding:8px 14px;font-size:13px;background:var(--surface)">
+      <option value="">All marketplaces</option>
+      <option value="amazon">Amazon</option><option value="walmart">Walmart</option>
+    </select>
+    <input class="search" id="q" placeholder="Search by title or seller…" oninput="debouncedLoad()">
+  </div>
+
+  <div id="list"></div>
+  <div class="status" id="status"></div>
+</div>
+
+<script>
+const API = "https://scent-review-api.onrender.com"; // update once the API's custom domain is live
+let TOKEN = null, USER = null, stageFilter = "", debounceT = null;
+
+function $(id){ return document.getElementById(id); }
+function escapeHtml(s){ return (s??"").toString().replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function safeUrl(u){
+  const s = (u||"").trim();
+  return /^https?:\/\//i.test(s) ? s : "#";
+}
+
+async function api(path, opts={}){
+  const headers = Object.assign({}, opts.headers||{}, TOKEN ? {Authorization:"Bearer "+TOKEN} : {});
+  const res = await fetch(API+path, Object.assign({}, opts, {headers}));
+  if(res.status === 401){ logout(); throw new Error("Session expired — please sign in again."); }
+  return res;
+}
+
+async function doLogin(){
+  $("li-err").textContent = "";
+  const email = $("li-email").value.trim(), password = $("li-pass").value;
+  if(!email || !password){ $("li-err").textContent = "Enter your email and password."; return; }
+  try{
+    const r = await fetch(API+"/auth/login", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({email, password})
+    });
+    if(!r.ok){ $("li-err").textContent = "Wrong email or password."; return; }
+    const data = await r.json();
+    TOKEN = data.access_token;
+    sessionStorage.setItem("client_token", TOKEN);
+    await boot();
+  }catch(e){ $("li-err").textContent = "Could not sign in — " + e.message; }
+}
+function logout(){ TOKEN=null; USER=null; sessionStorage.removeItem("client_token"); renderAuth(); }
+
+function renderAuth(){
+  const authed = !!TOKEN;
+  $("loginWrap").style.display = authed ? "none" : "block";
+  $("app").style.display = authed ? "block" : "none";
+}
+
+async function boot(){
+  if(!TOKEN) return;
+  renderAuth();
+  try{
+    const r = await api("/auth/me");
+    if(!r.ok) throw new Error("session invalid");
+    USER = await r.json();
+    if(USER.role !== "client_user"){
+      $("status").textContent = "This portal is for client accounts only.";
+      return;
+    }
+    $("orgName").textContent = USER.org_name || "Your account";
+    $("whoami").textContent = USER.name || USER.email;
+    await loadAll();
+  }catch(e){ logout(); }
+}
+
+function setStage(v, btn){
+  stageFilter = v;
+  document.querySelectorAll(".tab").forEach(b=>b.classList.remove("on"));
+  btn.classList.add("on");
+  loadAll();
+}
+function debouncedLoad(){ clearTimeout(debounceT); debounceT = setTimeout(loadAll, 300); }
+
+async function loadAll(){
+  $("status").textContent = "Loading…";
+  try{
+    const [sumR, listR] = await Promise.all([
+      api(`/detections/summary?org=x`),
+      api(`/detections?org=x&enforcement=${encodeURIComponent(stageFilter)}&marketplace=${encodeURIComponent($("mktF").value)}&q=${encodeURIComponent($("q").value)}&sort=newest&limit=100`),
+    ]);
+    if(!sumR.ok || !listR.ok) throw new Error("request failed");
+    renderStats(await sumR.json());
+    renderList(await listR.json());
+    $("status").textContent = "";
+  }catch(e){ $("status").textContent = "Could not load — " + e.message; }
+}
+
+function renderStats(s){
+  const c = s.counts || {};
+  const cards = [
+    ["Open", c.open||0, "var(--navy)"],
+    ["Reported", c.reported||0, "var(--amber)"],
+    ["Resolved", c.resolved||0, "var(--emerald)"],
+    ["Total confirmed", s.total||0, "var(--slate)"],
+  ];
+  $("stats").innerHTML = cards.map(([lbl,n,tone])=>
+    `<div class="stat" style="--tone:${tone}"><div class="lbl">${lbl}</div><div class="n">${n}</div></div>`
+  ).join("");
+}
+
+const STAGES = ["open","reported","resolved"];
+function stageTracker(status){
+  const idx = STAGES.indexOf((status||"").toLowerCase());
+  return `<div class="stage">` + STAGES.map((s,i)=>{
+    const state = i < idx ? "done" : (i === idx ? "current" : "");
+    const line = i>0 ? `<div class="stageline ${i<=idx?"done":""}"></div>` : "";
+    return line + `<div class="stagestep ${state}"><span class="dot"></span>${s[0].toUpperCase()+s.slice(1)}</div>`;
+  }).join("") + `</div>`;
+}
+
+function renderList(data){
+  const items = data.items || [];
+  if(!items.length){
+    $("list").innerHTML = `<div class="empty"><h2>Nothing here yet</h2><div>Confirmed findings will appear here as our team identifies them.</div></div>`;
+    return;
+  }
+  $("list").innerHTML = items.map(d => `
+    <div class="card">
+      <div class="thumb">${d.image_url ? `<img src="${escapeHtml(d.image_url)}" onerror="this.parentNode.textContent='—'">` : "—"}</div>
+      <div class="cbody">
+        <div class="ctitle">${escapeHtml(d.title || "(title not captured)")}</div>
+        <div class="cmeta">${escapeHtml((d.marketplace||"").toUpperCase())} · Seller: ${escapeHtml(d.seller_name||"Not captured")}</div>
+        <div class="cmeta">Found ${d.first_seen_at ? new Date(d.first_seen_at).toLocaleDateString() : "—"}</div>
+        ${d.violation_type ? `<span class="vtag">${escapeHtml(d.violation_type.replace(/_/g," "))}</span>` : ""}
+        ${stageTracker(d.enforcement_status)}
+        ${d.product_title ? `<div class="cmeta" style="margin-top:8px">Matched to: <b>${escapeHtml(d.product_title)}</b>${d.product_url?` · <a class="link" href="${escapeHtml(safeUrl(d.product_url))}" target="_blank" rel="noopener">Open master listing ↗</a>`:``}</div>` : ""}
+        ${d.url ? `<div style="margin-top:8px"><a class="link" href="${escapeHtml(safeUrl(d.url))}" target="_blank" rel="noopener">View live listing ↗</a></div>` : ""}
+      </div>
+    </div>
+  `).join("");
+}
+
+(function init(){
+  const saved = sessionStorage.getItem("client_token");
+  if(saved){ TOKEN = saved; boot(); } else { renderAuth(); }
+  $("li-pass").addEventListener("keydown", e=>{ if(e.key==="Enter") doLogin(); });
+})();
+</script>
+</body>
+</html>
